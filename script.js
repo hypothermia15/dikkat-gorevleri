@@ -6,6 +6,60 @@
 // ============================================
 "use strict";
 
+// --- TEMA (AÇIK / SEPYA / KOYU) VE YAZI ÖLÇEĞİ (Aa) ---
+const TERCIH_KEY = "dikkat-gorevleri-tercih-v1";
+const TEMA_RENK = { light: "#f7f4ed", sepia: "#f1e8d6", dark: "#131626" };
+const OLCEKLER = [1, 1.1, 1.2];
+let aktifTema = "dark";
+let aktifOlcek = 1;
+
+function tercihOku() {
+  try { return JSON.parse(localStorage.getItem(TERCIH_KEY) || "{}") || {}; } catch { return {}; }
+}
+function tercihYaz() {
+  try { localStorage.setItem(TERCIH_KEY, JSON.stringify({ tema: aktifTema, olcek: aktifOlcek })); } catch {}
+}
+function temaUygula(t) {
+  aktifTema = (t === "light" || t === "sepia" || t === "dark") ? t : "dark";
+  document.documentElement.setAttribute("data-tema", aktifTema);
+  const m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute("content", TEMA_RENK[aktifTema]);
+  for (const b of document.querySelectorAll("[data-tema]")) {
+    b.setAttribute("aria-pressed", String(b.dataset.tema === aktifTema));
+  }
+  tercihYaz();
+}
+function olcekUygula(v) {
+  aktifOlcek = OLCEKLER.includes(Number(v)) ? Number(v) : 1;
+  document.documentElement.style.setProperty("--yazi-olcek", String(aktifOlcek));
+  const btn = document.getElementById("yazi-btn");
+  if (btn) {
+    btn.classList.toggle("olcekli", aktifOlcek > 1);
+    btn.title = `Yazı boyutu: %${Math.round(aktifOlcek * 100)}`;
+  }
+  tercihYaz();
+}
+{
+  const kayit = tercihOku();
+  temaUygula(kayit.tema || "dark");
+  olcekUygula(kayit.olcek || 1);
+  for (const b of document.querySelectorAll("[data-tema]")) {
+    b.addEventListener("click", () => temaUygula(b.dataset.tema));
+  }
+  const yb = document.getElementById("yazi-btn");
+  if (yb) {
+    yb.addEventListener("click", () => {
+      const i = OLCEKLER.indexOf(aktifOlcek);
+      olcekUygula(OLCEKLER[(i + 1) % OLCEKLER.length]);
+    });
+  }
+}
+
+function ilerlemeYaz(id, oran) {
+  const el = document.getElementById(id);
+  if (el) el.style.width = `${Math.max(0, Math.min(100, Math.round(oran * 100)))}%`;
+}
+
 // --- EKRANLAR ARASI GEÇİŞ ---
 
 const menuPrincipal = document.getElementById("menu-principal");
@@ -117,6 +171,7 @@ function nouvelEssaiStroop() {
   motAffiche.textContent     = essai.mot;
   motAffiche.className       = essai.couleur.sinif;
   compteurStroop.textContent = `Deneme ${essaiStroop + 1} / ${NOMBRE_ESSAIS_STROOP}`;
+  ilerlemeYaz("prog-stroop", (essaiStroop + 1) / NOMBRE_ESSAIS_STROOP);
   geriBildirim(feedbackStroop, "");
   tempsDebutStroop = performance.now();
   enAttenteStroop  = true;
@@ -160,6 +215,27 @@ function afficherResultatsStroop() {
     ["Uyumsuz: ortalama tepki süresi", ms(trUs)],
     ["Girişim etkisi (uyumsuz − uyumlu)", fark === null ? "hesaplanamadı" : (fark > 0 ? "+" : "") + fark + " ms"]
   ]);
+
+  const gEl = document.getElementById("grafik-stroop");
+  if (gEl) {
+    const maks = Math.max(400, trU || 0, trUs || 0);
+    const wU = trU ? Math.max(18, Math.round((trU / maks) * 260)) : 0;
+    const wUs = trUs ? Math.max(18, Math.round((trUs / maks) * 260)) : 0;
+    const deltaStr = fark === null ? "—" : (fark > 0 ? `+${fark} ms girişim` : `${fark} ms`);
+    gEl.innerHTML = `
+      <svg viewBox="0 0 500 132" role="img" aria-label="Stroop uyumlu ve uyumsuz tepki süresi karşılaştırması">
+        <text x="8" y="20" fill="var(--soluk)" font-size="12" font-weight="700">TEPKİ SÜRESİ KARŞILAŞTIRMASI (MS)</text>
+        <text x="492" y="20" text-anchor="end" fill="var(--vurgu)" font-size="12" font-weight="700">${deltaStr}</text>
+        <text x="8" y="54" fill="var(--metin)" font-size="13" font-weight="600">Uyumlu (%${yuzde(dogruUyumlu.length, uyumlu.length)})</text>
+        <rect x="150" y="38" width="260" height="22" rx="6" fill="var(--kart-2)"/>
+        <rect x="150" y="38" width="${wU}" height="22" rx="6" fill="var(--ok)"/>
+        <text x="420" y="54" fill="var(--metin)" font-size="13" font-weight="700">${ms(trU)}</text>
+        <text x="8" y="96" fill="var(--metin)" font-size="13" font-weight="600">Uyumsuz (%${yuzde(dogruUyumsuz.length, uyumsuz.length)})</text>
+        <rect x="150" y="80" width="260" height="22" rx="6" fill="var(--kart-2)"/>
+        <rect x="150" y="80" width="${wUs}" height="22" rx="6" fill="var(--vurgu)"/>
+        <text x="420" y="96" fill="var(--metin)" font-size="13" font-weight="700">${ms(trUs)}</text>
+      </svg>`;
+  }
 
   let yorum = "Her iki koşulda da en az bir doğru yanıt gerektiği için süre farkı hesaplanamadı.";
   if (fark !== null) {
@@ -250,6 +326,7 @@ function nouvelEssaiNback() {
   aRepondu       = false;
   enAttenteNback = true;
   compteurNback.textContent = `Harf ${essaiNback + 1} / ${NOMBRE_ESSAIS_NBACK}`;
+  ilerlemeYaz("prog-nback", (essaiNback + 1) / NOMBRE_ESSAIS_NBACK);
   if (essaiNback < nSeviye) geriBildirim(feedbackNback, "Bu harfi aklınızda tutun. Henüz karşılaştırma yok.");
   timerNback = setTimeout(evaluerReponseNback, DUREE_LETTRE);
 }
@@ -288,6 +365,32 @@ function afficherResultatsNback() {
     ["Kaçırılan hedef", `${cibles.length - isabet} / ${cibles.length}`],
     ["Yanlış alarm (hedef olmayana yanıt)", `${yanlisAlarm} / ${nonCibles.length} (%${yuzde(yanlisAlarm, nonCibles.length)})`]
   ]);
+
+  const gN = document.getElementById("grafik-nback");
+  if (gN) {
+    const pIs = yuzde(isabet, cibles.length);
+    const pYa = yuzde(yanlisAlarm, nonCibles.length);
+    const segW = Math.floor(460 / Math.max(1, resultatsNback.length));
+    const strip = resultatsNback.map((r, idx) => {
+      const col = r.estCible
+        ? (r.aRepondu ? "var(--ok)" : "var(--uyar)")
+        : (r.aRepondu ? "var(--hata)" : "var(--cizgi)");
+      return `<rect x="${20 + idx * segW}" y="96" width="${Math.max(4, segW - 2)}" height="14" rx="3" fill="${col}"/>`;
+    }).join("");
+    gN.innerHTML = `
+      <svg viewBox="0 0 500 132" role="img" aria-label="N-geri isabet ve yanlış alarm görselleştirmesi">
+        <text x="20" y="20" fill="var(--soluk)" font-size="11.5" font-weight="700">İSABET ORANI</text>
+        <rect x="20" y="28" width="210" height="16" rx="8" fill="var(--kart-2)"/>
+        <rect x="20" y="28" width="${Math.round(pIs * 2.1)}" height="16" rx="8" fill="var(--ok)"/>
+        <text x="230" y="20" text-anchor="end" fill="var(--ok)" font-size="13" font-weight="700">%${pIs}</text>
+        <text x="270" y="20" fill="var(--soluk)" font-size="11.5" font-weight="700">YANLIŞ ALARM</text>
+        <rect x="270" y="28" width="210" height="16" rx="8" fill="var(--kart-2)"/>
+        <rect x="270" y="28" width="${Math.round(pYa * 2.1)}" height="16" rx="8" fill="var(--hata)"/>
+        <text x="480" y="20" text-anchor="end" fill="var(--hata)" font-size="13" font-weight="700">%${pYa}</text>
+        <text x="20" y="84" fill="var(--soluk)" font-size="11" font-weight="600">DENEME ŞERİDİ (yeşil: isabet · sarı: kaçan · kırmızı: yanlış alarm)</text>
+        ${strip}
+      </svg>`;
+  }
 
   let yorum = "İsabet ve yanlış alarm birlikte okunur: çok isabet, çok da yanlış alarm varsa kişi ayırt etmiyor, sık basıyordur.";
   if (nSeviye === 1) yorum += " 1-geri çoğu erişkin için kolaydır. Güncelleme yükünü görmek için 2-geri düzeyini deneyin.";
@@ -382,6 +485,7 @@ function nouvelEssaiGonogo() {
   symboleAffiche.textContent = listeGonogo[essaiGonogo] ? SYMBOLE_GO : SYMBOLE_NOGO;
   geriBildirim(feedbackGonogo, "");
   compteurGonogo.textContent = `Deneme ${essaiGonogo + 1} / ${NOMBRE_ESSAIS_GONOGO}`;
+  ilerlemeYaz("prog-gonogo", (essaiGonogo + 1) / NOMBRE_ESSAIS_GONOGO);
   tempsDebutGonogo = performance.now();
   enAttenteGonogo  = true;
   timerGonogo = setTimeout(evaluerReponseGonogo, DUREE_SYMBOLE);
@@ -422,6 +526,24 @@ function afficherResultatsGonogo() {
     ["Kaçırma (Go’da yanıt yok)", `${kacan} / ${go.length} (%${yuzde(kacan, go.length)})`],
     ["Go: ortalama tepki süresi", ms(ortalama(dogru.map(r => r.tempsReaction)))]
   ]);
+
+  const gG = document.getElementById("grafik-gonogo");
+  if (gG) {
+    const pGo = yuzde(dogru.length, go.length);
+    const pInhib = yuzde(nogo.length - yanlis, nogo.length);
+    const ortRt = ms(ortalama(dogru.map(r => r.tempsReaction)));
+    gG.innerHTML = `
+      <svg viewBox="0 0 500 120" role="img" aria-label="Go/No-Go tepki inhibisyonu ve dikkat göstergesi">
+        <text x="14" y="20" fill="var(--soluk)" font-size="11.5" font-weight="700">GO İSABETİ (SÜRDÜRÜLEN DİKKAT)</text>
+        <text x="486" y="20" text-anchor="end" fill="var(--ok)" font-size="13" font-weight="700">%${pGo} (${ortRt})</text>
+        <rect x="14" y="28" width="472" height="16" rx="8" fill="var(--kart-2)"/>
+        <rect x="14" y="28" width="${Math.round(pGo * 4.72)}" height="16" rx="8" fill="var(--ok)"/>
+        <text x="14" y="72" fill="var(--soluk)" font-size="11.5" font-weight="700">NO-GO DURDURMA (TEPKİ İNHİBİSYONU)</text>
+        <text x="486" y="72" text-anchor="end" fill="${pInhib >= 70 ? "var(--bag)" : "var(--hata)"}" font-size="13" font-weight="700">%${pInhib}</text>
+        <rect x="14" y="80" width="472" height="16" rx="8" fill="var(--kart-2)"/>
+        <rect x="14" y="80" width="${Math.round(pInhib * 4.72)}" height="16" rx="8" fill="${pInhib >= 70 ? "var(--bag)" : "var(--hata)"}"/>
+      </svg>`;
+  }
 
   document.getElementById("diagnostic-gonogo").textContent =
     "Yanlış basma tepkiyi tutamamayı, kaçırma dikkatin kaymasını gösterir. Ikisi ayrı okunur. Hız ile doğruluk arasında bir alışveriş vardır: çok hızlı yanıt veren kişi daha çok yanlış basar. 10 No-Go denemesinde tek bir hata oranı 10 puan oynatır.";

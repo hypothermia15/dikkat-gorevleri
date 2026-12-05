@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-tema="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#131626" />
   <title>Dikkat ve İnhibisyon Görevleri: Stroop, N-geri, Go/No-Go</title>
   <meta property="og:title" content="Dikkat ve İnhibisyon Görevleri">
   <meta property="og:description" content="Stroop, N-geri ve Go/No-Go görevlerini tarayıcıda deneyin; sonuçların neden tek başına tanı koydurmadığını kaynaklarıyla görün.">
@@ -14,14 +15,33 @@
   <meta property="og:locale" content="tr_TR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="description" content="Stroop, N-geri ve Go/No-Go görevlerini tarayıcıda deneyin. Her görevin neyi ölçtüğünü, sonucun nasıl okunduğunu ve neden tanı aracı olmadığını kaynaklarıyla görün. Cognitive Arcade çalışmasının Türkçe uyarlaması." />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
+  <header class="ust-bar">
+    <div class="ust-ic">
+      <a class="ust-geri" href="https://miracbarisusta.com/rehberler/">← Rehberler</a>
+      <div class="ust-arac">
+        <div class="tema-grup" role="group" aria-label="Okuma teması">
+          <button type="button" data-tema="light" aria-pressed="false" title="Açık tema"><span aria-hidden="true">☀</span><span class="t-ad"> Açık</span></button>
+          <button type="button" data-tema="sepia" aria-pressed="false" title="Sepya tema"><span aria-hidden="true">◐</span><span class="t-ad"> Sepya</span></button>
+          <button type="button" data-tema="dark" aria-pressed="true" title="Koyu tema"><span aria-hidden="true">☾</span><span class="t-ad"> Koyu</span></button>
+        </div>
+        <button type="button" class="yazi-btn" id="yazi-btn" title="Yazı boyutu" aria-label="Yazı boyutu">Aa</button>
+      </div>
+    </div>
+  </header>
 
   <!-- ========== ANA MENÜ ========== -->
   <main id="menu-principal">
     <h1>Dikkat ve İnhibisyon Görevleri</h1>
     <p class="sous-titre">Üç klasik görev neyi ölçer, sonucu nasıl okunur? Önce deneyin, sonra sayıların ne anlama geldiğine bakın.</p>
+
+    <figure class="kapak-levha">
+      <img src="assets/img/kapak-levha.jpg" alt="Stroop girişim dalgaları, N-geri bellek halkaları ve Go/No-Go inhibisyon kapısı görsel levhası" width="1200" height="675" loading="eager" />
+      <figcaption>Stroop girişim denetimi · N-geri çalışma belleği · Go/No-Go tepki inhibisyonu</figcaption>
+    </figure>
 
     <div class="uyari" role="note">
       <strong>Tanı aracı değildir.</strong> Bu sayfadaki görevler bir paradigmayı tanıtmak için kısaltılmıştır. Norm verisi yoktur. Sonuçlar DEHB ya da başka bir tanı için kanıt sayılmaz.
@@ -31,17 +51,17 @@
       <button class="carte-jeu" id="btn-stroop" type="button">
         <span class="emoji-jeu" aria-hidden="true">🎨</span>
         <span class="carte-ad">Stroop</span>
-        <span class="carte-alt">Girişim denetimi</span>
+        <span class="carte-alt">Girişim denetimi · 24 deneme</span>
       </button>
       <button class="carte-jeu" id="btn-nback" type="button">
         <span class="emoji-jeu" aria-hidden="true">🔢</span>
         <span class="carte-ad">N-geri</span>
-        <span class="carte-alt">Çalışma belleğini güncelleme</span>
+        <span class="carte-alt">Çalışma belleği · 1/2-geri</span>
       </button>
       <button class="carte-jeu" id="btn-gonogo" type="button">
         <span class="emoji-jeu" aria-hidden="true">🛑</span>
         <span class="carte-ad">Go/No-Go</span>
-        <span class="carte-alt">Tepki inhibisyonu</span>
+        <span class="carte-alt">Tepki inhibisyonu · 40 deneme</span>
       </button>
     </div>
 
@@ -98,6 +118,7 @@
     </div>
 
     <div id="ecran-jeu-stroop" class="cache">
+      <div class="ilerleme-iz"><i id="prog-stroop" style="width:0%"></i></div>
       <p id="consigne-stroop">Yazının rengini seçin</p>
       <div id="mot-affiche" aria-live="off">KIRMIZI</div>
       <div class="dugmeler" id="dugmeler-stroop">
@@ -111,6 +132,7 @@
 
     <div id="ecran-resultats-stroop" class="cache">
       <h2>Stroop: sonuç</h2>
+      <div id="grafik-stroop" class="sonuc-grafik"></div>
       <table class="sonuc">
         <tbody id="tablo-stroop"></tbody>
       </table>
@@ -147,6 +169,7 @@
     </div>
 
     <div id="ecran-jeu-nback" class="cache">
+      <div class="ilerleme-iz"><i id="prog-nback" style="width:0%"></i></div>
       <p id="consigne-nback"></p>
       <div id="lettre-affichee"></div>
       <div class="dugmeler">
@@ -158,6 +181,7 @@
 
     <div id="ecran-resultats-nback" class="cache">
       <h2>N-geri: sonuç</h2>
+      <div id="grafik-nback" class="sonuc-grafik"></div>
       <table class="sonuc">
         <tbody id="tablo-nback"></tbody>
       </table>
@@ -192,6 +216,7 @@
     </div>
 
     <div id="ecran-jeu-gonogo" class="cache">
+      <div class="ilerleme-iz"><i id="prog-gonogo" style="width:0%"></i></div>
       <p id="consigne-gonogo">⭐ = bas &nbsp;|&nbsp; ❌ = bekle</p>
       <div id="symbole-affiche"></div>
       <div class="dugmeler">
@@ -203,6 +228,7 @@
 
     <div id="ecran-resultats-gonogo" class="cache">
       <h2>Go/No-Go: sonuç</h2>
+      <div id="grafik-gonogo" class="sonuc-grafik"></div>
       <table class="sonuc">
         <tbody id="tablo-gonogo"></tbody>
       </table>
@@ -215,6 +241,6 @@
 
   </section>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
