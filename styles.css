@@ -391,3 +391,9 @@ table.sonuc td { font-weight: 700; text-align: right; white-space: nowrap; font-
   .carte-jeu, .ilerleme-iz i { transition: none; }
   .carte-jeu:hover { transform: none; }
 }
+
+@media print {
+  .ust-bar, #liste-jeux, .btn-retour, .bilgi, button { display: none !important; }
+  body, html { background: #ffffff !important; color: #111111 !important; }
+  .sonuc-grafik, table.sonuc { border-color: #bbb !important; background: #fff !important; break-inside: avoid; }
+}
