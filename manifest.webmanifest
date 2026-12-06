@@ -1,0 +1,18 @@
+{
+  "name": "Dikkat ve İnhibisyon Görevleri (Stroop · N-back · Go/No-Go)",
+  "short_name": "Dikkat Görevleri",
+  "description": "Stroop, N-geri ve Go/No-Go yürütücü işlev görevlerini tarayıcıda deneyimleme ve klinik yorum rehberi.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#131626",
+  "theme_color": "#131626",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

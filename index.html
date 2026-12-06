@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="styles.css?v=2" />
   <meta name="robots" content="index, follow, noai, noimageai">
   <meta name="tdm-reservation" content="1">
+  <link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
   <header class="ust-bar">
@@ -247,5 +248,6 @@
 
   <script src="script.js?v=2"></script>
   <script src="telif-koruma.js" data-telif-mod="tam" data-telif-sahip="Doç. Dr. Miraç Barış Usta" defer></script>
+  <script>window.addEventListener('load',function(){if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('./sw.js').catch(function(){});}});</script>
 </body>
 </html>
