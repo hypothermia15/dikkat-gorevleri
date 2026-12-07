@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="description" content="Stroop, N-geri ve Go/No-Go görevlerini tarayıcıda deneyin. Her görevin neyi ölçtüğünü, sonucun nasıl okunduğunu ve neden tanı aracı olmadığını kaynaklarıyla görün. Cognitive Arcade çalışmasının Türkçe uyarlaması." />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
   <meta name="robots" content="index, follow, noai, noimageai">
   <meta name="tdm-reservation" content="1">
   <link rel="manifest" href="manifest.webmanifest">
@@ -56,18 +56,38 @@
         <span class="emoji-jeu" aria-hidden="true">🎨</span>
         <span class="carte-ad">Stroop</span>
         <span class="carte-alt">Girişim denetimi · 24 deneme</span>
+        <span class="carte-rozet cache" id="rozet-stroop">✓ Denendi</span>
       </button>
       <button class="carte-jeu" id="btn-nback" type="button">
         <span class="emoji-jeu" aria-hidden="true">🔢</span>
         <span class="carte-ad">N-geri</span>
         <span class="carte-alt">Çalışma belleği · 1/2-geri</span>
+        <span class="carte-rozet cache" id="rozet-nback">✓ Denendi</span>
       </button>
       <button class="carte-jeu" id="btn-gonogo" type="button">
         <span class="emoji-jeu" aria-hidden="true">🛑</span>
         <span class="carte-ad">Go/No-Go</span>
         <span class="carte-alt">Tepki inhibisyonu · 40 deneme</span>
+        <span class="carte-rozet cache" id="rozet-gonogo">✓ Denendi</span>
       </button>
     </div>
+
+    <section id="oturum-ozet" class="oturum-ozet cache" aria-labelledby="h-oturum-ozet">
+      <div class="oturum-ust">
+        <div>
+          <h2 id="h-oturum-ozet">Bu Oturumdaki Görev Özeti</h2>
+          <p class="oturum-not">Yalnızca açık sekme belleğinde tutulur; hiçbir yere kaydedilmez ya da gönderilmez.</p>
+        </div>
+        <span id="oturum-sayac" class="oturum-sayac">0 / 3 görev</span>
+      </div>
+      <table class="sonuc oturum-tablo">
+        <tbody id="tablo-oturum"></tbody>
+      </table>
+      <div class="oturum-eylem">
+        <button type="button" class="ikincil-btn" id="oturum-kopyala">📋 Eğitim Özetini Kopyala</button>
+        <button type="button" class="ikincil-btn" id="oturum-sifirla">↺ Oturumu Sıfırla</button>
+      </div>
+    </section>
 
     <details class="bilgi">
       <summary>Bu sayılar neden tanı koydurmaz?</summary>
@@ -75,6 +95,7 @@
         <li><strong>Üç ayrı ama ilişkili işlev.</strong> İnhibisyon, güncelleme ve küme değiştirme birbiriyle orta düzeyde ilişkilidir ama ayrıştırılabilir (Miyake ve ark. 2000). Buradaki görevler ilk ikisine örnektir. Hiçbiri tek bir işlevi saf hâliyle ölçmez.</li>
         <li><strong>Grup farkı, birey ayrımı değildir.</strong> 83 çalışmalık bir meta-analizde DEHB gruplarının yürütücü işlev ölçümlerindeki farkı orta büyüklükteydi (etki büyüklüğü 0,46-0,69). Yazarlar bu zayıflıkların DEHB için ne gerekli ne yeterli olduğu sonucuna vardı (Willcutt ve ark. 2005).</li>
         <li><strong>Tek başına duyarlı ve özgül değil.</strong> 11 psikiyatrik bozuklukta 318 çalışmayı kapsayan meta-analiz, tepkiyi tutma güçlüğünün çoğu bozuklukta tek başına tanı ölçütü ya da biyobelirteç olacak kadar duyarlı ve özgül olmadığını bildirdi (Wright ve ark. 2014).</li>
+        <li><strong>Ortalama hızdan çok birey-içi değişkenlik (RTV), ama o da özgül değil.</strong> 319 çalışmalık meta-analizde DEHB’li çocuk ve ergenlerin tipik gelişen akranlarına göre denemeden denemeye tepki süresi değişkenliği yüksekti (Hedges <em>g</em> = 0,76; erişkinlerde 0,46) ve değişkenlik hesaba katıldığında ortalama tepki hızı farkı ortadan kalkıyordu. Buna karşılık başka klinik tanılı gruplarla karşılaştırıldığında fark küçüldü (çocuklarda <em>g</em> = 0,25) ya da kayboldu; yani tepki süresi dalgalanması tek bir tanıya özgü değildir (Kofler ve ark. 2013).</li>
         <li><strong>Güvenirlik paradoksu.</strong> Deneysel etkisi çok sağlam olan görevlerde kişiler arası değişkenlik düşüktür. Bu yüzden bireysel farkları ölçmede test-tekrar test güvenirlikleri çoğu görevde beklenenden düşük çıkar (yedi klasik görevde 0 ile 0,82 arası; Hedge ve ark. 2018).</li>
         <li><strong>DEHB yalnızca yürütücü işlev değildir.</strong> Güncel bir derleme, erişkin DEHB’sinin davranışsal ve bilişsel özelliklerini dört alanda toplar: planlama ve düzenleme, dikkat ve bellek, ödül işleme (küçük, hemen gelen ödülü büyük, geciken ödüle yeğleme) ve duygu düzenleme (Buitelaar ve Newcorn 2026). Bu sayfadaki üç görev ödül işlemeyi ve duygu düzenlemeyi ölçmez.</li>
         <li><strong>Bu sayfanın kendi sınırları.</strong> Deneme sayısı azdır, alıştırma turu yoktur, tarayıcı ve ekran gecikmesi tepki süresine eklenir, dokunmatik ekranla klavye aynı sonucu vermez.</li>
@@ -87,11 +108,14 @@
         <li>Buitelaar JK, Newcorn JH. Adult Attention Deficit-Hyperactivity Disorder. N Engl J Med. 2026;395(15):1519-1528. <a href="https://doi.org/10.1056/NEJMcp2516040" target="_blank" rel="noopener">doi:10.1056/NEJMcp2516040</a></li>
         <li>Diamond A. Executive functions. Annu Rev Psychol. 2013;64:135-68. <a href="https://doi.org/10.1146/annurev-psych-113011-143750" target="_blank" rel="noopener">doi:10.1146/annurev-psych-113011-143750</a></li>
         <li>Donders FC. On the speed of mental processes. Acta Psychol (Amst). 1969;30:412-31 (özgün yayın 1868). <a href="https://doi.org/10.1016/0001-6918(69)90065-1" target="_blank" rel="noopener">doi:10.1016/0001-6918(69)90065-1</a></li>
+        <li>Hautus MJ. Corrections for extreme proportions and their biasing effects on estimated values of d'. Behav Res Methods Instrum Comput. 1995;27(1):46-51. <a href="https://doi.org/10.3758/BF03203619" target="_blank" rel="noopener">doi:10.3758/BF03203619</a></li>
         <li>Hedge C, Powell G, Sumner P. The reliability paradox: Why robust cognitive tasks do not produce reliable individual differences. Behav Res Methods. 2018;50(3):1166-1186. <a href="https://doi.org/10.3758/s13428-017-0935-1" target="_blank" rel="noopener">doi:10.3758/s13428-017-0935-1</a></li>
         <li>Kirchner WK. Age differences in short-term retention of rapidly changing information. J Exp Psychol. 1958;55(4):352-8. <a href="https://doi.org/10.1037/h0043688" target="_blank" rel="noopener">doi:10.1037/h0043688</a></li>
+        <li>Kofler MJ, Rapport MD, Sarver DE, Raiker JS, Orban SA, Friedman LM, Kolomeyer EG. Reaction time variability in ADHD: a meta-analytic review of 319 studies. Clin Psychol Rev. 2013;33(6):795-811. <a href="https://doi.org/10.1016/j.cpr.2013.06.001" target="_blank" rel="noopener">doi:10.1016/j.cpr.2013.06.001</a></li>
         <li>MacLeod CM. Half a century of research on the Stroop effect: an integrative review. Psychol Bull. 1991;109(2):163-203. <a href="https://doi.org/10.1037/0033-2909.109.2.163" target="_blank" rel="noopener">doi:10.1037/0033-2909.109.2.163</a></li>
         <li>Miyake A, Friedman NP, Emerson MJ, Witzki AH, Howerter A, Wager TD. The unity and diversity of executive functions and their contributions to complex "Frontal Lobe" tasks: a latent variable analysis. Cogn Psychol. 2000;41(1):49-100. <a href="https://doi.org/10.1006/cogp.1999.0734" target="_blank" rel="noopener">doi:10.1006/cogp.1999.0734</a></li>
         <li>Owen AM, McMillan KM, Laird AR, Bullmore E. N-back working memory paradigm: a meta-analysis of normative functional neuroimaging studies. Hum Brain Mapp. 2005;25(1):46-59. <a href="https://doi.org/10.1002/hbm.20131" target="_blank" rel="noopener">doi:10.1002/hbm.20131</a></li>
+        <li>Stanislaw H, Todorov N. Calculation of signal detection theory measures. Behav Res Methods Instrum Comput. 1999;31(1):137-149. <a href="https://doi.org/10.3758/BF03207704" target="_blank" rel="noopener">doi:10.3758/BF03207704</a></li>
         <li>Stroop JR. Studies of interference in serial verbal reactions. J Exp Psychol. 1935;18:643-662. (PubMed’de kaydı yok; tam metin: <a href="https://psychclassics.yorku.ca/Stroop/" target="_blank" rel="noopener">Classics in the History of Psychology</a>)</li>
         <li>Willcutt EG, Doyle AE, Nigg JT, Faraone SV, Pennington BF. Validity of the executive function theory of attention-deficit/hyperactivity disorder: a meta-analytic review. Biol Psychiatry. 2005;57(11):1336-46. <a href="https://doi.org/10.1016/j.biopsych.2005.02.006" target="_blank" rel="noopener">doi:10.1016/j.biopsych.2005.02.006</a></li>
         <li>Wright L, Lipszyc J, Dupuis A, Thayapararajah SW, Schachar R. Response inhibition and psychopathology: a meta-analysis of go/no-go task performance. J Abnorm Psychol. 2014;123(2):429-39. <a href="https://doi.org/10.1037/a0036295" target="_blank" rel="noopener">doi:10.1037/a0036295</a></li>
@@ -115,7 +139,7 @@
         <summary>Görev hakkında</summary>
         <ul>
           <li><strong>Ne ölçer:</strong> Girişim denetimi. Okuma otomatikleşmiş bir beceridir. Sözcük ile renk çeliştiğinde otomatik yanıtı bastırmak zaman alır (Stroop 1935; MacLeod 1991). Diamond bu süreci inhibisyonun “girişim denetimi” bileşeni içinde sayar (Diamond 2013).</li>
-          <li><strong>Temel ölçü:</strong> Uyumsuz denemelerdeki (KIRMIZI sözcüğü mavi yazılmış) ortalama tepki süresi ile uyumlu denemelerdeki sürenin farkı. Buna Stroop girişim etkisi denir.</li>
+          <li><strong>Temel ölçü:</strong> Uyumsuz denemelerdeki (KIRMIZI sözcüğü mavi yazılmış) ortalama tepki süresi ile uyumlu denemelerdeki sürenin farkı (Stroop girişim etkisi). Tekil gecikmelerin ortalamayı çekmesini görmek için ortanca, standart sapma (SS) ve değişkenlik katsayısı (%DK) ile 24 denemelik süre izi de birlikte gösterilir.</li>
           <li><strong>Sınırı:</strong> Fark puanları bireyler arasında az değişir. Bu yüzden etki çok sağlam olduğu hâlde kişiye özgü ölçüm olarak güvenirliği düşüktür (Hedge ve ark. 2018).</li>
           <li><strong>Bu sürümde:</strong> 12 uyumlu, 12 uyumsuz deneme karışık sırayla gelir. Renk görme farklılığı olanlar için uygun değildir.</li>
         </ul>
@@ -166,7 +190,7 @@
         <summary>Görev hakkında</summary>
         <ul>
           <li><strong>Ne ölçer:</strong> Çalışma belleğinde tutulan bilgiyi sürekli güncelleme. Görevi Kirchner tanımladı (Kirchner 1958). İşlevsel görüntüleme çalışmalarında en sık kullanılan çalışma belleği paradigmalarından biridir ve frontoparietal bir ağı tutarlı biçimde etkinleştirir (Owen ve ark. 2005).</li>
-          <li><strong>Temel ölçüler:</strong> Yakalanan hedef sayısı (isabet), hedef olmayan harfe verilen yanıt (yanlış alarm) ve kaçırılan hedef. Yalnızca isabet oranına bakmak yanıltır: her harfe basan kişi bütün hedefleri yakalar.</li>
+          <li><strong>Temel ölçüler:</strong> Yakalanan hedef sayısı (isabet), hedef olmayan harfe verilen yanıt (yanlış alarm) ve kaçırılan hedef. Yalnızca isabet oranına bakmak yanıltır: her harfe basan kişi bütün hedefleri yakalar. Bu nedenle sinyal saptama kuramındaki ayırt edilebilirlik (<em>d'</em>) ve yanıt kriteri (<em>c</em>), uç oranlarda Hautus (1995) log-doğrusal düzeltmesiyle hesaplanır (Stanislaw ve Todorov 1999).</li>
           <li><strong>N arttıkça:</strong> 1-geri daha çok sürdürülen dikkati yoklar; 2-geri ve üstünde güncelleme yükü belirginleşir.</li>
           <li><strong>Bu sürümde:</strong> Özgün eserde hedef harf parlayarak belli ediliyordu. Görev anlamını yitirmesin diye bu ipucu kaldırıldı ve 2-geri seçeneği eklendi.</li>
         </ul>
@@ -212,7 +236,7 @@
         <summary>Görev hakkında</summary>
         <ul>
           <li><strong>Ne ölçer:</strong> Baskın hâle gelmiş bir motor yanıtı durdurabilme (tepki inhibisyonu). Kökeni, Donders’in bir uyarana yanıt verip ötekilere vermemeyi istediği tepki süresi deneylerine uzanır (Donders 1868/1969).</li>
-          <li><strong>Temel ölçüler:</strong> No-Go uyaranına basmak (yanlış basma, “commission”) tepkiyi tutamamanın göstergesidir. Go uyaranını kaçırmak (“omission”) sürdürülen dikkatin göstergesi sayılır (Wright ve ark. 2014).</li>
+          <li><strong>Temel ölçüler:</strong> No-Go uyaranına basmak (yanlış basma, “commission”) tepkiyi tutamamanın göstergesidir. Go uyaranını kaçırmak (“omission”) ve Go denemelerindeki birey-içi tepki süresi değişkenliği (RTV: standart sapma ve %DK) dikkat dalgalanmalarıyla ilişkilidir (Wright ve ark. 2014; Kofler ve ark. 2013). Ayrıca <em>d'</em> ve yanıt kriteri (<em>c</em>) ile 40 denemelik tepki süresi izi hesaplanır.</li>
           <li><strong>Neden Go çoğunlukta:</strong> Basma yanıtı sık yinelendiğinde baskın hâle gelir. Durdurmak ancak o zaman zorlaşır.</li>
           <li><strong>Sınırı:</strong> Psikiyatrik bozukluklarda yanlış basma farkı küçük ile orta arasındadır ve çoğu bozuklukta tek başına tanı ölçütü olacak kadar duyarlı ve özgül değildir (Wright ve ark. 2014).</li>
           <li><strong>Bu sürümde:</strong> 40 denemenin 30’u Go, 10’u No-Go; uyaran 800 ms kalır, denemeler arası süre değişkendir.</li>
@@ -246,7 +270,7 @@
 
   </section>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
   <script src="telif-koruma.js" data-telif-mod="tam" data-telif-sahip="Doç. Dr. Miraç Barış Usta" defer></script>
   <script>window.addEventListener('load',function(){if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('./sw.js').catch(function(){});}});</script>
 </body>

@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'dikkat-gorevleri-v2';
+const CACHE = 'dikkat-gorevleri-v3';
 const CORE = [
   "./",
   "./index.html",

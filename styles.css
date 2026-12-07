@@ -241,6 +241,63 @@ h2 { font-size: 1.35rem; }
 .emoji-jeu { font-size: 36px; }
 .carte-ad { font-size: 1.1rem; font-weight: 700; white-space: nowrap; }
 .carte-alt { font-size: .8rem; color: var(--soluk); }
+.carte-rozet {
+  font-size: .73rem;
+  font-weight: 700;
+  color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 15%, var(--kart));
+  border: 1px solid color-mix(in srgb, var(--ok) 45%, transparent);
+  border-radius: 999px;
+  padding: 2px 9px;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+.carte-jeu.denendi { border-top-color: var(--ok); }
+
+/* Oturum Özeti Kartı (yalnızca bellek içi) */
+.oturum-ozet {
+  max-width: 640px;
+  margin: 0 auto 24px;
+  background: var(--kart);
+  border: 1.5px solid var(--cizgi);
+  border-radius: 14px;
+  padding: 14px 16px;
+  text-align: left;
+}
+.oturum-ust {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.oturum-ust h2 { margin: 0; font-size: 1.05rem; }
+.oturum-not { margin: 2px 0 0; font-size: .8rem; color: var(--soluk); }
+.oturum-sayac {
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--bag);
+  background: var(--kart-2);
+  border: 1px solid var(--cizgi);
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+.oturum-tablo { max-width: 100%; margin: 8px 0 10px; }
+.oturum-tablo th { width: 34%; font-size: .88rem; }
+.oturum-tablo td { white-space: normal; font-size: .87rem; line-height: 1.4; }
+.oturum-eylem { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.ikincil-btn {
+  margin: 0;
+  padding: 8px 14px;
+  font-size: .85rem;
+  font-weight: 600;
+  background: var(--kart-2);
+  color: var(--metin);
+  border: 1px solid var(--cizgi);
+  border-radius: 9px;
+}
+.ikincil-btn:hover { background: var(--kart); border-color: var(--vurgu); }
 
 /* Açıklama kutuları */
 details.bilgi {
@@ -382,8 +439,13 @@ table.sonuc td { font-weight: 700; text-align: right; white-space: nowrap; font-
   #menu-principal, #jeu-stroop, #jeu-nback, #jeu-gonogo { padding: 18px 14px 40px; }
   #liste-jeux { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .carte-jeu { flex-direction: row; justify-content: flex-start; text-align: left; gap: 12px; padding: 14px 16px; border-top: 1.5px solid var(--cizgi); border-left: 4px solid var(--vurgu); }
+  .carte-jeu.denendi { border-top-color: var(--cizgi); border-left-color: var(--ok); }
   .emoji-jeu { font-size: 30px; }
   .carte-alt { margin-left: auto; text-align: right; }
+  .carte-rozet { margin-top: 0; }
+  .oturum-ust { flex-direction: column; align-items: flex-start; }
+  .oturum-eylem { justify-content: stretch; }
+  .oturum-eylem .ikincil-btn { flex: 1 1 auto; text-align: center; }
   table.sonuc td { white-space: normal; }
 }
 

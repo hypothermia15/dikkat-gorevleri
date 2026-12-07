@@ -1,5 +1,5 @@
 > [!TIP]
-> **Canlı Uygulama (GitHub Pages):** [**Rehberi Doğrudan Aç →**](https://hypothermia15.github.io/dikkat-gorevleri/) · **Tüm 27 Rehber:** [GitHub Ana Sayfa](https://github.com/hypothermia15#rehberler) *(12 Aralık 2026 itibarıyla [miracbarisusta.com](https://miracbarisusta.com/rehberler/)'da da yayında)*
+> **Canlı Uygulama (GitHub Pages):** [**Rehberi Doğrudan Aç →**](https://hypothermia15.github.io/dikkat-gorevleri/) · **Tüm 27 Rehber:** [GitHub Ana Sayfa](https://github.com/hypothermia15#rehberler) *(7 Aralık 2026 itibarıyla [miracbarisusta.com](https://miracbarisusta.com/rehberler/)'da da yayında)*
 
 # Dikkat ve İnhibisyon Görevleri
 
@@ -7,11 +7,13 @@
 
 Çocuk ve ergen psikiyatrisi asistanları, tıp ve psikoloji öğrencileri üç görevi klavyeyle veya dokunmatik ekrandaki düğmelerle deneyebilir.
 
-| Görev | Ne yapacaksınız? | Uzunluk |
-| --- | --- | --- |
-| Stroop | Sözcüğün yazıldığı rengi seçin. K kırmızı, M mavi, S sarı. | 24 deneme |
-| N-geri (N-back) | 1-geri veya 2-geri seçin. Harf seçtiğiniz uzaklıktaki harfle aynıysa boşluk tuşuna ya da “Aynı” düğmesine basın. | 25 harf |
-| Go/No-Go | Yıldızda boşluk tuşuna ya da “Bas” düğmesine basın. Çarpıda yanıt vermeden bekleyin. | 40 deneme |
+| Görev | Ne yapacaksınız? | Gösterilen ölçüler | Uzunluk |
+| --- | --- | --- | --- |
+| [Stroop](https://hypothermia15.github.io/dikkat-gorevleri/#stroop) | Sözcüğün yazıldığı rengi seçin. `K` kırmızı, `M` mavi, `S` sarı. | Doğruluk, ortalama/ortanca süre, birey-içi değişkenlik (`SS`, `%DK`), girişim etkisi ve 24 deneme süre izi SVG | 24 deneme |
+| [N-geri (N-back)](https://hypothermia15.github.io/dikkat-gorevleri/#nback) | 1-geri veya 2-geri seçin. Harf seçtiğiniz uzaklıktaki harfle aynıysa boşluk tuşuna ya da “Aynı” düğmesine basın. | İsabet, kaçırma, yanlış alarm, isabet tepki süresi, Hautus log-doğrusal `d'` ve yanıt kriteri `c`, deneme şeridi SVG | 25 harf |
+| [Go/No-Go](https://hypothermia15.github.io/dikkat-gorevleri/#gonogo) | Yıldızda boşluk tuşuna ya da “Bas” düğmesine basın. Çarpıda yanıt vermeden bekleyin. | Yanlış basma (*commission*), kaçırma (*omission*), Go ort./ortanca süre, RTV (`SS`, `%DK`), `d'`, `c` ve ±1 SS bantlı 40 deneme tepki izi SVG | 40 deneme |
+
+Aynı açık sekmede tamamlanan görevler ana sayfada **yalnızca bellek içinde tutulan** (tarayıcı depolamasına kaydedilmeyen ve sunucuya gönderilmeyen) üçlü oturum özetinde birleşir; tek tıkla eğitim notu olarak kopyalanabilir.
 
 Görevler eğitim amaçlıdır. Sonuçları yorumlarken uygulama içindeki “Bu sayılar neden tanı koydurmaz?” bölümüne bakın.
 

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "Dikkat ve İnhibisyon Görevleri: Stroop, N-geri ve Go/No-Go (Türkçe Klinik Eğitim Uyarlaması)"
+message: "Bu eğitim aracını ders, seminer veya akademik çalışmalarda kullanırsanız lütfen özgün eseri ve Türkçe uyarlamayı aşağıdaki bilgilerle kaynak gösteriniz."
+type: software
+authors:
+  - given-names: "Miraç Barış"
+    family-names: "Usta"
+    orcid: "https://orcid.org/0000-0002-1573-3165"
+    affiliation: "Ondokuz Mayıs Üniversitesi Tıp Fakültesi, Çocuk ve Ergen Ruh Sağlığı ve Hastalıkları Anabilim Dalı"
+  - given-names: "Anyma Ali"
+    family-names: "Msa"
+    alias: "Anyma-exe"
+repository-code: "https://github.com/hypothermia15/dikkat-gorevleri"
+url: "https://hypothermia15.github.io/dikkat-gorevleri/"
+license: MIT
+version: "3.0.0"
+date-released: "2026-12-07"
+keywords:
+  - executive-functions
+  - stroop
+  - n-back
+  - go-no-go
+  - reaction-time-variability
+  - signal-detection-theory
+  - child-and-adolescent-psychiatry
