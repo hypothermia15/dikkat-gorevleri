@@ -42,4 +42,4 @@ Sayfadaki sayısal aktarımlar (Willcutt 2005: etki büyüklüğü 0,46-0,69, 83
 
 ## Uyarı
 
-Bu sayfa eğitim amaçlıdır. Görevler kısaltılmıştır, norm verisi yoktur, tepki süreleri tarayıcı ve ekran gecikmesini içerir. Tanı, tarama ya da izlem için kullanılamaz. Hiçbir veri kaydedilmez ya da gönderilmez.
+Bu sayfa eğitim amaçlıdır. Görevler kısaltılmıştır, norm verisi yoktur, tepki süreleri tarayıcı ve ekran gecikmesini içerir. Tanı, tarama ya da izlem için kullanılamaz. Hiçbir veri kaydedilmez ya da gönderilmez. 7 Aralık 2026'da ilk ekrana *"Bu ne · Kimin için · Nasıl kullanılır ve sınırlar"* pusulası ve `≥ 42px` mobil dokunma alanı iyileştirmesi eklendi.
