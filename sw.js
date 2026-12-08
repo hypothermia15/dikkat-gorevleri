@@ -1,11 +1,12 @@
 'use strict';
-const CACHE = 'dikkat-gorevleri-v4';
+const CACHE = 'dikkat-gorevleri-v5';
 const CORE = [
   "./",
   "./index.html",
   "./gonogo-karsilastir.html",
   "./styles.css?v=4",
   "./script.js",
+  "./assets/img/kapak-levha.jpg",
   "./favicon.svg",
   "./manifest.webmanifest"
 ];
