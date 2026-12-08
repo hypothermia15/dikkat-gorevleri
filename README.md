@@ -3,6 +3,8 @@
 
 # Dikkat ve İnhibisyon Görevleri
 
+[![Dikkat ve İnhibisyon Görevleri](og-image.png)](https://hypothermia15.github.io/dikkat-gorevleri/)
+
 **[Türkçe görevleri tarayıcıda aç](https://hypothermia15.github.io/dikkat-gorevleri/)**
 
 Çocuk ve ergen psikiyatrisi asistanları, tıp ve psikoloji öğrencileri üç görevi klavyeyle veya dokunmatik ekrandaki düğmelerle deneyebilir.
