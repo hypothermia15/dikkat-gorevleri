@@ -43,3 +43,8 @@ Sayfadaki sayısal aktarımlar (Willcutt 2005: etki büyüklüğü 0,46-0,69, 83
 ## Uyarı
 
 Bu sayfa eğitim amaçlıdır. Görevler kısaltılmıştır, norm verisi yoktur, tepki süreleri tarayıcı ve ekran gecikmesini içerir. Tanı, tarama ya da izlem için kullanılamaz. Hiçbir veri kaydedilmez ya da gönderilmez. 7 Aralık 2026'da ilk ekrana *"Bu ne · Kimin için · Nasıl kullanılır ve sınırlar"* pusulası ve `≥ 42px` mobil dokunma alanı iyileştirmesi eklendi.
+
+### 11 Aralık 2026 — Ruhsal Gelişim Atlası Bilimsel Eki ve GitHub Pro Yönetişimi
+- Özgün etkileşimli deneyime dokunmadan izole `atlas-bilim.css`, `atlas-veri.js` ve `atlas-bilim.js` modülü eklendi.
+- Açık / Sepya / Koyu okuma temaları, `A− / Aa / A+` yazı ölçeği, `/` ve `Ctrl+K` anlık arama, 5 gelişimsel/nörobiyolojik derinlik kartı, 3 kurgusal ÇRS eğitim vakası ve **20 PubMed/Crossref doğrulamalı DOI** kütüphanesi bütünleştirildi.
+- `.github/CODEOWNERS`, `.github/copilot-instructions.md` ve otomatik bütünlük doğrulama CI akışı (`.github/workflows/dogrulama.yml`) eklendi.

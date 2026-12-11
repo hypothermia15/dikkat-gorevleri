@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'dikkat-gorevleri-v5';
+const CACHE = 'dikkat-gorevleri-v6';
 const CORE = [
   "./",
   "./index.html",
@@ -8,7 +8,10 @@ const CORE = [
   "./script.js",
   "./assets/img/kapak-levha.jpg",
   "./favicon.svg",
-  "./manifest.webmanifest"
+  "./manifest.webmanifest",
+  "./atlas-bilim.css?v=1",
+  "./atlas-veri.js?v=1",
+  "./atlas-bilim.js?v=1"
 ];
 
 self.addEventListener('install', event => {
