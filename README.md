@@ -1,9 +1,9 @@
 > [!TIP]
-> **Canlı Uygulama (GitHub Pages):** [**Rehberi Doğrudan Aç →**](https://hypothermia15.github.io/dikkat-gorevleri/) · **Tüm 27 Rehber:** [GitHub Ana Sayfa](https://github.com/hypothermia15#rehberler)
+> **Sitede:** [miracbarisusta.com/dikkat-gorevleri](https://miracbarisusta.com/dikkat-gorevleri/) · **GitHub Pages (en güncel sürüm):** [**Rehberi Doğrudan Aç →**](https://hypothermia15.github.io/dikkat-gorevleri/) · **Tüm 27 Rehber:** [GitHub Ana Sayfa](https://github.com/hypothermia15#rehberler)
 
 # Dikkat ve İnhibisyon Görevleri
 
-[![Dikkat ve İnhibisyon Görevleri](og-image.png)](https://hypothermia15.github.io/dikkat-gorevleri/)
+[![Dikkat ve İnhibisyon Görevleri](og-image.png)](https://miracbarisusta.com/dikkat-gorevleri/)
 
 **[Türkçe görevleri tarayıcıda aç](https://hypothermia15.github.io/dikkat-gorevleri/)**
 
