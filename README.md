@@ -96,7 +96,7 @@ Making them freely accessible and runnable in a browser is a small step toward m
 
 ## License
 
-MIT — see [LICENSE](LICENSE) for details.
+MIT — see [LICENSE](LICENSE) for details. Upstream software license: [LICENSE](LICENSE) (MIT, Anyma-exe); copyright notice for the Turkish clinical adaptation: [NOTICE.md](NOTICE.md).
 
 ---
 
