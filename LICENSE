@@ -1,15 +1,3 @@
-TÜRKÇE KLİNİK UYARLAMA VE ÖZGÜN EĞİTİM İÇERİĞİ TELİF BİLDİRİMİ
-================================================================
-© 2026 Doç. Dr. Miraç Barış Usta (Ondokuz Mayıs Üniversitesi Tıp Fakültesi, Çocuk ve Ergen Ruh Sağlığı ve Hastalıkları AD).
-
-Bu depodaki özgün İngilizce yazılım altyapısı Anyma-exe (cognitive-arcade) tarafından MIT Lisansı ile yayımlanmış olup telif ve izin bildirimi aşağıda eksiksiz korunmuştur.
-Buna karşılık Doç. Dr. Miraç Barış Usta tarafından üretilen bağımsız Türkçe klinik çeviriler, Türkiye klinik uygulama modülleri (RAM/BEP/ÇÖZGER/poliklinik notları), editoryal kapak levhaları ve eğitim metinleri üzerinde yazarın telif hakları saklıdır: izinsiz başka sitelerde yeniden yayınlanamaz, otomatik botlarla kazınamaz (no scraping) ve yapay zekâ modeli eğitiminde kullanılamaz (TDM opt-out).
-
-TURKISH CLINICAL ADAPTATION NOTICE:
-Original Turkish clinical translations, Turkey-specific clinical guidance modules, and editorial illustrations added in this repository are Copyright © 2026 Assoc. Prof. Miraç Barış Usta (All Rights Reserved; automated scraping and AI training prohibited). The underlying upstream software codebase by Anyma-exe (cognitive-arcade) remains governed by the MIT License preserved verbatim below.
-
-=== UPSTREAM SOFTWARE LICENSE (MIT) ===
-
 MIT License
 
 Copyright (c) 2026 Anyma-exe

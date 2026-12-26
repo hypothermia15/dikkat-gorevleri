@@ -1,6 +1,6 @@
 # Türkçe uyarlama
 
-Bu depo, Anyma-exe'nin [Cognitive Arcade](https://github.com/Anyma-exe/cognitive-arcade) çalışmasının (MIT lisansı) Türkçe uyarlamasıdır. Özgün telif bildirimi `LICENSE` dosyasında aynen durur.
+Bu depo, Anyma-exe'nin [Cognitive Arcade](https://github.com/Anyma-exe/cognitive-arcade) çalışmasının (MIT lisansı) Türkçe uyarlamasıdır. Özgün telif bildirimi `LICENSE` dosyasında aynen durur; Türkçe uyarlamanın telif bildirimi `NOTICE.md` dosyasındadır.
 
 Uyarlayan: Doç. Dr. Miraç Barış Usta (çocuk ve ergen psikiyatrisi).
 
